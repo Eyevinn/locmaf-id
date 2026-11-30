@@ -335,6 +335,11 @@ only, not for plain MSF {{MSF}} catalogs. The `"locmaf"` packaging
 value is expected to migrate into {{CMSF}} once it registers it;
 until then it is defined here.
 
+Apart from the encoding of the Object payload, a `locmaf` track
+follows the packaging that {{CMSF}} defines for a `cmaf` track: the
+switching-set, Group, and Object packaging requirements of {{CMSF}}
+apply to each LOCMAF Object as the CMAF chunk it reconstructs to.
+
 The LOCMAF Object encoding is versioned independently of the CMSF
 catalog `version`. A `locmaf` track signals its LOCMAF packaging
 version in the `packagingMetadata` track field of {{MSF}}, a list of
@@ -352,6 +357,12 @@ offers the same source under an alternative packaging, it MAY select
 that instead. As {{MSF}} requires, a receiver ignores any key not
 defined for the `"locmaf"` packaging value, so a later version of
 this document can add keys.
+
+This document defines no `streamMapping` key for the `"locmaf"`
+packaging value. {{MSF}} defines that key for the `"loc"` packaging
+value, where it selects how Objects are mapped to subgroups. A
+`locmaf` track always carries the Objects of a group in a single
+subgroup ({{mapping}}).
 
 The unknown-field rule of {{parity}} covers additive evolution
 within a version: fields a receiver can ignore and still
@@ -372,6 +383,11 @@ by {{MSF}} or {{CMSF}} MAY be used. LOCMAF defines no init carriage
 of its own. A consequence is that a `cmaf` track and a `locmaf`
 track wrapping the same source MAY refer to the same `initData`
 entry; only the per-chunk Object encoding differs.
+
+{{MSF}} lists the track fields that are required for each pair of
+packaging value and track role. For the `"locmaf"` packaging value,
+`packagingMetadata` and `initRef` are required for every role, in
+addition to the fields {{MSF}} requires on every track.
 
 DRM is signaled exactly as for a `cmaf` track, by the CMSF
 {{CMSF}} root-level `contentProtections` array referenced from the
@@ -1771,6 +1787,12 @@ authentication or confidentiality mechanism. It is carried as MOQT
 Per-sample encryption metadata defined by {{CENC}} is preserved
 through the LOCMAF round-trip; LOCMAF neither weakens nor
 strengthens the underlying DRM scheme.
+
+A LOCMAF receiver takes the packaging version and the CMAF Header,
+including the `trex` and `tenc` defaults that seed the
+reconstruction state, from the catalog. The security considerations
+of {{MSF}} on catalog integrity and authenticity therefore apply to
+a catalog that signals a `locmaf` track.
 
 A receiver expands attacker-influenceable input (the delta state,
 the per-sample lists, the genBox payloads) into ISO BMFF
