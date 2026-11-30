@@ -394,6 +394,11 @@ Table of Contents
    migrate into [CMSF] once it registers it; until then it is defined
    here.
 
+   Apart from the encoding of the Object payload, a locmaf track follows
+   the packaging that [CMSF] defines for a cmaf track: the switching-
+   set, Group, and Object packaging requirements of [CMSF] apply to each
+   LOCMAF Object as the CMAF chunk it reconstructs to.
+
    The LOCMAF Object encoding is versioned independently of the CMSF
    catalog version.  A locmaf track signals its LOCMAF packaging version
    in the packagingMetadata track field of [MSF], a list of key=value
@@ -411,6 +416,12 @@ Table of Contents
    instead.  As [MSF] requires, a receiver ignores any key not defined
    for the "locmaf" packaging value, so a later version of this document
    can add keys.
+
+   This document defines no streamMapping key for the "locmaf" packaging
+   value.  [MSF] defines that key for the "loc" packaging value, where
+   it selects how Objects are mapped to subgroups.  A locmaf track
+   always carries the Objects of a group in a single subgroup
+   (Section 3).
 
    The unknown-field rule of Section 7.3 covers additive evolution
    within a version: fields a receiver can ignore and still reconstruct
@@ -431,6 +442,11 @@ Table of Contents
    is that a cmaf track and a locmaf track wrapping the same source MAY
    refer to the same initData entry; only the per-chunk Object encoding
    differs.
+
+   [MSF] lists the track fields that are required for each pair of
+   packaging value and track role.  For the "locmaf" packaging value,
+   packagingMetadata and initRef are required for every role, in
+   addition to the fields [MSF] requires on every track.
 
    DRM is signaled exactly as for a cmaf track, by the CMSF [CMSF] root-
    level contentProtections array referenced from the track entry by
@@ -1914,6 +1930,12 @@ Table of Contents
    LOCMAF round-trip; LOCMAF neither weakens nor strengthens the
    underlying DRM scheme.
 
+   A LOCMAF receiver takes the packaging version and the CMAF Header,
+   including the trex and tenc defaults that seed the reconstruction
+   state, from the catalog.  The security considerations of [MSF] on
+   catalog integrity and authenticity therefore apply to a catalog that
+   signals a locmaf track.
+
    A receiver expands attacker-influenceable input (the delta state, the
    per-sample lists, the genBox payloads) into ISO BMFF [ISOBMFF] boxes
    that are then fed to a media pipeline.  A receiver MUST validate that
@@ -2071,7 +2093,8 @@ A.1.  Since draft-einarsson-moq-locmaf-01
 
    *  Catalog: a locmaf track signals its LOCMAF version as the version
       key of the MSF packagingMetadata track field ("packagingMetadata":
-      "version=0.4"), which replaces the locmafVersion track field
+      "version=0.4"), which replaces the locmafVersion track field.
+      packagingMetadata and initRef are required on every locmaf track
       (Section 5).
 
    *  New fields mfhdSequenceNumber (ID 18, full headers only) and
@@ -2099,6 +2122,13 @@ A.1.  Since draft-einarsson-moq-locmaf-01
 
    *  A genBox carries the boxes that precede the moof, rather than all
       boxes outside it (Section 8).
+
+   *  Apart from the Object payload encoding, a locmaf track follows the
+      CMSF packaging of a cmaf track.  No streamMapping key is defined,
+      as a group is always a single subgroup (Section 5).
+
+   *  The MSF security considerations on catalog integrity apply to a
+      catalog with locmaf tracks (Section 18).
 
    Editorial:
 
