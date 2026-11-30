@@ -4,8 +4,8 @@
 
 Media Over QUIC                                             T. Einarsson
 Internet-Draft                                        Eyevinn Technology
-Intended status: Informational                          10 November 2026
-Expires: 14 May 2027
+Intended status: Informational                          30 November 2026
+Expires: 3 June 2027
 
 
              Low Overhead CMAF for Media over QUIC (LOCMAF)
@@ -63,7 +63,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 May 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -146,6 +146,8 @@ Table of Contents
    20. References
      20.1.  Normative References
      20.2.  Informative References
+   Appendix A.  Change Log
+     A.1.  Since draft-einarsson-moq-locmaf-01
    Acknowledgments
    Author's Address
 
@@ -373,15 +375,29 @@ Table of Contents
 
 5.  Catalog Signaling
 
-   LOCMAF media is signaled in a CMSF [CMSF] catalog.  [CMSF] registers
-   the "locmaf" value among the allowed packaging values defined in
-   [MSF], next to its own "cmaf" value, and references this document for
-   the Object encoding.
+   LOCMAF media is signaled in a CMSF [CMSF] catalog.  This document
+   extends the allowed packaging values defined in [MSF] with one new
+   entry, in the same manner that [CMSF] adds "cmaf":
+
+                    +========+========+===============+
+                    | Name   | Value  | Reference     |
+                    +========+========+===============+
+                    | LOCMAF | locmaf | This document |
+                    +--------+--------+---------------+
+
+                                  Table 1
 
    Every track entry in a CMSF catalog that carries LOCMAF-encoded media
    MUST declare a packaging value of "locmaf".  As with "cmaf", the
    "locmaf" packaging is defined for CMSF catalogs only, not for plain
-   MSF [MSF] catalogs.
+   MSF [MSF] catalogs.  The "locmaf" packaging value is expected to
+   migrate into [CMSF] once it registers it; until then it is defined
+   here.
+
+   Apart from the encoding of the Object payload, a locmaf track follows
+   the packaging that [CMSF] defines for a cmaf track: the switching-
+   set, Group, and Object packaging requirements of [CMSF] apply to each
+   LOCMAF Object as the CMAF chunk it reconstructs to.
 
    The LOCMAF Object encoding is versioned independently of the CMSF
    catalog version.  A locmaf track signals its LOCMAF packaging version
@@ -400,6 +416,12 @@ Table of Contents
    instead.  As [MSF] requires, a receiver ignores any key not defined
    for the "locmaf" packaging value, so a later version of this document
    can add keys.
+
+   This document defines no streamMapping key for the "locmaf" packaging
+   value.  [MSF] defines that key for the "loc" packaging value, where
+   it selects how Objects are mapped to subgroups.  A locmaf track
+   always carries the Objects of a group in a single subgroup
+   (Section 3).
 
    The unknown-field rule of Section 7.3 covers additive evolution
    within a version: fields a receiver can ignore and still reconstruct
@@ -420,6 +442,11 @@ Table of Contents
    is that a cmaf track and a locmaf track wrapping the same source MAY
    refer to the same initData entry; only the per-chunk Object encoding
    differs.
+
+   [MSF] lists the track fields that are required for each pair of
+   packaging value and track role.  For the "locmaf" packaging value,
+   packagingMetadata and initRef are required for every role, in
+   addition to the fields [MSF] requires on every track.
 
    DRM is signaled exactly as for a cmaf track, by the CMSF [CMSF] root-
    level contentProtections array referenced from the track entry by
@@ -541,7 +568,7 @@ Table of Contents
    |              |                   | 9)        |                   |
    +--------------+-------------------+-----------+-------------------+
 
-                                 Table 1
+                                 Table 2
 
    The mdat payload carries no element_type tag — it is whatever bytes
    remain after the locmafHeader.
@@ -962,7 +989,7 @@ Table of Contents
          | 27 | deltaDeletedLocmafIDs            | list          |
          +----+----------------------------------+---------------+
 
-                                  Table 2
+                                  Table 3
 
    ‡ Signed: elements are zigzag vi64 values (see Section 7.4) in both
    full and delta context (see Section 7.3).
@@ -1206,7 +1233,7 @@ Table of Contents
      | (odd ID)  |                               | previous bytes   |
      +-----------+-------------------------------+------------------+
 
-                                 Table 3
+                                 Table 4
 
    The "previous value" for each field is its value in the in-group
    reference state: the represented fields stored from the previous
@@ -1386,7 +1413,7 @@ Table of Contents
    |      | moov    |                                                  |
    +------+---------+--------------------------------------------------+
 
-                                  Table 4
+                                  Table 5
 
    The following DRM boxes are not supported.  Sources that require them
    MUST use plain CMAF packaging:
@@ -1406,7 +1433,7 @@ Table of Contents
     |                | profiles (e.g. im1i) is out of scope.          |
     +----------------+------------------------------------------------+
 
-                                  Table 5
+                                  Table 6
 
 14.  Event-Only Tracks
 
@@ -1903,6 +1930,12 @@ Table of Contents
    LOCMAF round-trip; LOCMAF neither weakens nor strengthens the
    underlying DRM scheme.
 
+   A LOCMAF receiver takes the packaging version and the CMAF Header,
+   including the trex and tenc defaults that seed the reconstruction
+   state, from the catalog.  The security considerations of [MSF] on
+   catalog integrity and authenticity therefore apply to a catalog that
+   signals a locmaf track.
+
    A receiver expands attacker-influenceable input (the delta state, the
    per-sample lists, the genBox payloads) into ISO BMFF [ISOBMFF] boxes
    that are then fed to a media pipeline.  A receiver MUST validate that
@@ -1972,7 +2005,11 @@ Table of Contents
               (MPEG-A) — Part 19: Common media application format (CMAF)
               for segmented media", ISO/IEC 23000-19:2024, 2024.
 
-   [CMSF]     "*** BROKEN REFERENCE ***".
+   [CMSF]     Law, W., "CMSF- a CMAF compliant implementation of MOQT
+              Streaming Format", Work in Progress, Internet-Draft,
+              draft-ietf-moq-cmsf-01, 3 June 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-moq-
+              cmsf-01>.
 
    [ISOBMFF]  "Information technology — Coding of audio-visual objects —
               Part 12: ISO base media file format", ISO/
@@ -1990,7 +2027,10 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-moq-
               transport-23>.
 
-   [MSF]      "*** BROKEN REFERENCE ***".
+   [MSF]      Law, W. and S. Nandakumar, "MOQT Streaming Format", Work
+              in Progress, Internet-Draft, draft-ietf-moq-msf-02, 15
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-moq-msf-02>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -2040,6 +2080,68 @@ Table of Contents
               Header Compression (ROHC) Framework", RFC 5795,
               DOI 10.17487/RFC5795, March 2010,
               <https://www.rfc-editor.org/rfc/rfc5795>.
+
+Appendix A.  Change Log
+
+   This section is to be removed before publishing as an RFC.
+
+A.1.  Since draft-einarsson-moq-locmaf-01
+
+   Changes that affect implementations:
+
+   *  The LOCMAF packaging version is now 0.4.
+
+   *  Catalog: a locmaf track signals its LOCMAF version as the version
+      key of the MSF packagingMetadata track field ("packagingMetadata":
+      "version=0.4"), which replaces the locmafVersion track field.
+      packagingMetadata and initRef are required on every locmaf track
+      (Section 5).
+
+   *  New fields mfhdSequenceNumber (ID 18, full headers only) and
+      mfhdSequenceNumberStep (ID 20, delta headers only) carry the mfhd
+      sequence_number.  A delta chunk derives it from the previous
+      chunk's value and a delta-coded step.  The canonical mfhd carries
+      this effective value instead of 0 (Section 10.1, Section 12.3).
+
+   *  Canonical trun version: a video track without an edit list gets
+      version 1 in every chunk, so a reconstructed video track no longer
+      mixes versions 0 and 1 (Section 15.6).  The canonical bytes of
+      most video chunks therefore change.
+
+   *  A chunk with boxes between its moof and its mdat is carried as a
+      rawBoxes Object holding the whole chunk.  A box after a segment's
+      last mdat is not carried; a box that covers the segment goes
+      before the moof of its last chunk (Section 8).
+
+   Clarifications:
+
+   *  A new field can be added within a version when a receiver that
+      ignores it still reconstructs decode-equivalent CMAF, even if the
+      canonical bytes differ (Section 7.3).  The version key also covers
+      changes to the canonical reconstruction (Section 5).
+
+   *  A genBox carries the boxes that precede the moof, rather than all
+      boxes outside it (Section 8).
+
+   *  Apart from the Object payload encoding, a locmaf track follows the
+      CMSF packaging of a cmaf track.  No streamMapping key is defined,
+      as a group is always a single subgroup (Section 5).
+
+   *  The MSF security considerations on catalog integrity apply to a
+      catalog with locmaf tracks (Section 18).
+
+   Editorial:
+
+   *  New Related Work subsection on ROHC and the low-overhead image
+      file format of HEIF (Section 1.1).
+
+   *  References updated to [MOQT] draft-23, [MSF] draft-02, [LOC]
+      draft-05, ISO/IEC 14496-12:2026, and ISO/IEC 23001-7:2023.  The
+      vi64 definition is now cited from Section 8.1 of [MOQT], and the
+      Datagram restriction uses the MOQT term Delivery Mode.
+
+   *  Corrected the [CMAF] clause numbers cited for the CMAF fragment
+      and CMAF segment definitions.
 
 Acknowledgments
 

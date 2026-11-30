@@ -34,13 +34,13 @@ choices — is defined for conformance testing.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
@@ -1069,7 +1069,7 @@ svg :is([fill="white"], [fill^="#fff"]) {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Einarsson</td>
-<td class="center">Expires 14 May 2027</td>
+<td class="center">Expires 3 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1082,12 +1082,12 @@ svg :is([fill="white"], [fill^="#fff"]) {
 <dd class="internet-draft">draft-einarsson-moq-locmaf-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-10" class="published">10 November 2026</time>
+<time datetime="2026-11-30" class="published">30 November 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-14">14 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-03">3 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1153,7 +1153,7 @@ choices — is defined for conformance testing.<a href="#section-abstract-1" cla
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 14 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 3 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1404,10 +1404,18 @@ choices — is defined for conformance testing.<a href="#section-abstract-1" cla
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
-            <p id="section-toc.1-1.21.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.21.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21.2.1">
+                <p id="section-toc.1-1.21.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-since-draft-einarsson-moq-l" class="internal xref">Since draft-einarsson-moq-locmaf-01</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22">
-            <p id="section-toc.1-1.22.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.22.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23">
+            <p id="section-toc.1-1.23.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1709,38 +1717,67 @@ the canonical reconstruction defined in <a href="#canonical" class="auto interna
       <h2 id="name-catalog-signaling">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-catalog-signaling" class="section-name selfRef">Catalog Signaling</a>
       </h2>
-<p id="section-5-1">LOCMAF media is signaled in a CMSF <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> catalog. <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span>
-registers the <code>"locmaf"</code> value among the allowed <code>packaging</code> values
-defined in <span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, next to its own <code>"cmaf"</code> value, and references
-this document for the Object encoding.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">Every track entry in a CMSF catalog that carries LOCMAF-encoded
+<p id="section-5-1">LOCMAF media is signaled in a CMSF <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> catalog. This document
+extends the allowed <code>packaging</code> values defined in <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> with one
+new entry, in the same manner that <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> adds <code>"cmaf"</code>:<a href="#section-5-1" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+        <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">Name</th>
+            <th class="text-left" rowspan="1" colspan="1">Value</th>
+            <th class="text-left" rowspan="1" colspan="1">Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">LOCMAF</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>locmaf</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">This document</td>
+          </tr>
+        </tbody>
+      </table>
+<p id="section-5-3">Every track entry in a CMSF catalog that carries LOCMAF-encoded
 media <span class="bcp14">MUST</span> declare a <code>packaging</code> value of <code>"locmaf"</code>. As with
 <code>"cmaf"</code>, the <code>"locmaf"</code> packaging is defined for CMSF catalogs
-only, not for plain MSF <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> catalogs.<a href="#section-5-2" class="pilcrow">¶</a></p>
-<p id="section-5-3">The LOCMAF Object encoding is versioned independently of the CMSF
+only, not for plain MSF <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> catalogs. The <code>"locmaf"</code> packaging
+value is expected to migrate into <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> once it registers it;
+until then it is defined here.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4">Apart from the encoding of the Object payload, a <code>locmaf</code> track
+follows the packaging that <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> defines for a <code>cmaf</code> track: the
+switching-set, Group, and Object packaging requirements of <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span>
+apply to each LOCMAF Object as the CMAF chunk it reconstructs to.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-5">The LOCMAF Object encoding is versioned independently of the CMSF
 catalog <code>version</code>. A <code>locmaf</code> track signals its LOCMAF packaging
 version in the <code>packagingMetadata</code> track field of <span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, a list of
 <code>key=value</code> pairs whose keys are defined by the specification of
 the track's packaging value. This document defines one key for the
 <code>"locmaf"</code> packaging value, <code>version</code>, which holds the track's LOCMAF
-packaging version.<a href="#section-5-3" class="pilcrow">¶</a></p>
-<p id="section-5-4">A <code>locmaf</code> track <span class="bcp14">MUST</span> carry <code>packagingMetadata</code> with a <code>version</code>
+packaging version.<a href="#section-5-5" class="pilcrow">¶</a></p>
+<p id="section-5-6">A <code>locmaf</code> track <span class="bcp14">MUST</span> carry <code>packagingMetadata</code> with a <code>version</code>
 key. The version specified by this document is <code>0.4</code>, so the track
 entry carries <code>"packagingMetadata": "version=0.4"</code>. A receiver <span class="bcp14">MUST NOT</span> subscribe to a LOCMAF track whose <code>version</code> it does not support,
 or whose <code>packagingMetadata</code> has no <code>version</code> key; when the catalog
 offers the same source under an alternative packaging, it <span class="bcp14">MAY</span> select
 that instead. As <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> requires, a receiver ignores any key not
 defined for the <code>"locmaf"</code> packaging value, so a later version of
-this document can add keys.<a href="#section-5-4" class="pilcrow">¶</a></p>
-<p id="section-5-5">The unknown-field rule of <a href="#parity" class="auto internal xref">Section 7.3</a> covers additive evolution
+this document can add keys.<a href="#section-5-6" class="pilcrow">¶</a></p>
+<p id="section-5-7">This document defines no <code>streamMapping</code> key for the <code>"locmaf"</code>
+packaging value. <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> defines that key for the <code>"loc"</code> packaging
+value, where it selects how Objects are mapped to subgroups. A
+<code>locmaf</code> track always carries the Objects of a group in a single
+subgroup (<a href="#mapping" class="auto internal xref">Section 3</a>).<a href="#section-5-7" class="pilcrow">¶</a></p>
+<p id="section-5-8">The unknown-field rule of <a href="#parity" class="auto internal xref">Section 7.3</a> covers additive evolution
 within a version: fields a receiver can ignore and still
 reconstruct decode-equivalent CMAF. The <code>version</code> key signals
 changes a receiver cannot ignore: new fields needed for decoding,
 behavioral changes that reinterpret existing wire syntax, and
 changes to the canonical reconstruction (<a href="#canonical" class="auto internal xref">Section 15</a>), whose
 bytes conformance testing compares exactly. A receiver cannot
-detect any of these from the wire bytes alone.<a href="#section-5-5" class="pilcrow">¶</a></p>
-<p id="section-5-6">The CMAF Header for a <code>locmaf</code> track is carried by the <strong>same</strong>
+detect any of these from the wire bytes alone.<a href="#section-5-8" class="pilcrow">¶</a></p>
+<p id="section-5-9">The CMAF Header for a <code>locmaf</code> track is carried by the <strong>same</strong>
 mechanism <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> uses for a <code>cmaf</code> track: an <code>initDataList</code> entry
 referenced from the track entry by <code>initRef</code> (see <a href="#cmaf-header" class="auto internal xref">Section 6</a>).
 LOCMAF places no additional restriction on the <code>initDataList</code> entry
@@ -1749,8 +1786,12 @@ base64 type is the common case, but any <code>initDataList</code> type defined
 by <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> or <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> <span class="bcp14">MAY</span> be used. LOCMAF defines no init carriage
 of its own. A consequence is that a <code>cmaf</code> track and a <code>locmaf</code>
 track wrapping the same source <span class="bcp14">MAY</span> refer to the same <code>initData</code>
-entry; only the per-chunk Object encoding differs.<a href="#section-5-6" class="pilcrow">¶</a></p>
-<p id="section-5-7">DRM is signaled exactly as for a <code>cmaf</code> track, by the CMSF
+entry; only the per-chunk Object encoding differs.<a href="#section-5-9" class="pilcrow">¶</a></p>
+<p id="section-5-10"><span>[<a href="#MSF" class="cite xref">MSF</a>]</span> lists the track fields that are required for each pair of
+packaging value and track role. For the <code>"locmaf"</code> packaging value,
+<code>packagingMetadata</code> and <code>initRef</code> are required for every role, in
+addition to the fields <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> requires on every track.<a href="#section-5-10" class="pilcrow">¶</a></p>
+<p id="section-5-11">DRM is signaled exactly as for a <code>cmaf</code> track, by the CMSF
 <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> root-level <code>contentProtections</code> array referenced from the
 track entry by <code>contentProtectionRefIDs</code>, following the DASH-IF
 content-protection model <span>[<a href="#DASHIF-ECCP" class="cite xref">DASHIF-ECCP</a>]</span>. LOCMAF does <strong>not</strong> use the
@@ -1758,11 +1799,11 @@ MSF moq-secure-objects mechanism; the encryption metadata travels
 inside the reconstructed CMAF boxes (see <a href="#drm" class="auto internal xref">Section 13</a>). The precise
 catalog field names are those defined by <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> and <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span>;
 beyond the <code>packaging</code> value <code>"locmaf"</code> and its <code>version</code> key in
-<code>packagingMetadata</code>, LOCMAF introduces no catalog fields.<a href="#section-5-7" class="pilcrow">¶</a></p>
-<p id="section-5-8"><code>cmaf</code> and <code>locmaf</code> tracks <span class="bcp14">MAY</span> be mixed in the same catalog under the
+<code>packagingMetadata</code>, LOCMAF introduces no catalog fields.<a href="#section-5-11" class="pilcrow">¶</a></p>
+<p id="section-5-12"><code>cmaf</code> and <code>locmaf</code> tracks <span class="bcp14">MAY</span> be mixed in the same catalog under the
 same namespace — for example video using <code>cmaf</code> packaging while audio
 uses <code>locmaf</code> — and <span class="bcp14">MAY</span> coexist as alternative encodings of the same
-source.<a href="#section-5-8" class="pilcrow">¶</a></p>
+source.<a href="#section-5-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="cmaf-header">
@@ -1855,8 +1896,8 @@ renders before the <code>moof</code>, and the <code>mdat</code> immediately foll
 <code>locmafHeader</code> followed by <code>mdat</code>; <code>genBox</code> is purely additive.<a href="#section-7.1-6" class="pilcrow">¶</a></p>
 <p id="section-7.1-7">Each element begins with an <strong>element_type</strong> <code>vi64</code>. Four element
 types are defined:<a href="#section-7.1-7" class="pilcrow">¶</a></p>
-<table class="center" id="table-1">
-          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<table class="center" id="table-2">
+          <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
             <tr>
               <th class="text-center" rowspan="1" colspan="1">element_type</th>
@@ -2368,8 +2409,8 @@ they encode in a single byte. The field IDs are identical across
 full and delta headers; only the value encoding differs (absolute in
 a full header, delta in a delta header — see <a href="#full-chunk" class="auto internal xref">Section 11</a> and
 <a href="#delta-chunk" class="auto internal xref">Section 12</a>).<a href="#section-10-3" class="pilcrow">¶</a></p>
-<table class="center" id="table-2">
-        <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
+<table class="center" id="table-3">
+        <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
           <tr>
             <th class="text-right" rowspan="1" colspan="1">ID</th>
@@ -2823,8 +2864,8 @@ the previous chunk.<a href="#section-12-1" class="pilcrow">¶</a></p>
 <a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-field-value-encoding" class="section-name selfRef">Field value encoding</a>
         </h3>
 <p id="section-12.1-1">Each emitted field's value is interpreted relative to its kind:<a href="#section-12.1-1" class="pilcrow">¶</a></p>
-<table class="center" id="table-3">
-          <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
+<table class="center" id="table-4">
+          <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">Kind</th>
@@ -3057,8 +3098,8 @@ deployed DRM ecosystem <span>[<a href="#DASHIF-ECCP" class="cite xref">DASHIF-EC
         <h3 id="name-box-handling">
 <a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-box-handling" class="section-name selfRef">Box handling</a>
         </h3>
-<table class="center" id="table-4">
-          <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
+<table class="center" id="table-5">
+          <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">Box</th>
@@ -3103,8 +3144,8 @@ deployed DRM ecosystem <span>[<a href="#DASHIF-ECCP" class="cite xref">DASHIF-EC
         </table>
 <p id="section-13.2-2">The following DRM boxes are not supported. Sources that require
 them <span class="bcp14">MUST</span> use plain CMAF packaging:<a href="#section-13.2-2" class="pilcrow">¶</a></p>
-<table class="center" id="table-5">
-          <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
+<table class="center" id="table-6">
+          <caption><a href="#table-6" class="selfRef">Table 6</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">Box</th>
@@ -3767,66 +3808,71 @@ authentication or confidentiality mechanism. It is carried as MOQT
 Per-sample encryption metadata defined by <span>[<a href="#CENC" class="cite xref">CENC</a>]</span> is preserved
 through the LOCMAF round-trip; LOCMAF neither weakens nor
 strengthens the underlying DRM scheme.<a href="#section-18-1" class="pilcrow">¶</a></p>
-<p id="section-18-2">A receiver expands attacker-influenceable input (the delta state,
+<p id="section-18-2">A LOCMAF receiver takes the packaging version and the CMAF Header,
+including the <code>trex</code> and <code>tenc</code> defaults that seed the
+reconstruction state, from the catalog. The security considerations
+of <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> on catalog integrity and authenticity therefore apply to
+a catalog that signals a <code>locmaf</code> track.<a href="#section-18-2" class="pilcrow">¶</a></p>
+<p id="section-18-3">A receiver expands attacker-influenceable input (the delta state,
 the per-sample lists, the genBox payloads) into ISO BMFF
 <span>[<a href="#ISOBMFF" class="cite xref">ISOBMFF</a>]</span> boxes that are then fed to a media pipeline. A receiver
 <span class="bcp14">MUST</span> validate that every reconstructed box is well-formed before
-passing it onward, and in particular:<a href="#section-18-2" class="pilcrow">¶</a></p>
+passing it onward, and in particular:<a href="#section-18-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-18-3.1">
-          <p id="section-18-3.1.1">The receiver <span class="bcp14">MUST</span> bound the length of every reconstructed
+<li class="normal" id="section-18-4.1">
+          <p id="section-18-4.1.1">The receiver <span class="bcp14">MUST</span> bound the length of every reconstructed
 per-sample and per-subsample list against <code>trunSampleCount</code> (and,
 for the subsample lists, against the reconstructed
-<code>sencSubsampleCount</code> totals) before allocating or copying.<a href="#section-18-3.1.1" class="pilcrow">¶</a></p>
+<code>sencSubsampleCount</code> totals) before allocating or copying.<a href="#section-18-4.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.2">
-          <p id="section-18-3.2.1">The receiver <span class="bcp14">MUST</span> verify that the sum of reconstructed
+        <li class="normal" id="section-18-4.2">
+          <p id="section-18-4.2.1">The receiver <span class="bcp14">MUST</span> verify that the sum of reconstructed
 <code>sencBytesOfClearData</code> and <code>sencBytesOfProtectedData</code> for each
 sample with a non-zero subsample count equals that sample's size
 (a sample whose subsample count is 0 carries no subsample map and
-is unconstrained).<a href="#section-18-3.2.1" class="pilcrow">¶</a></p>
+is unconstrained).<a href="#section-18-4.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.3">
-          <p id="section-18-3.3.1">The receiver <span class="bcp14">MUST</span> verify that every reconstructed
+        <li class="normal" id="section-18-4.3">
+          <p id="section-18-4.3.1">The receiver <span class="bcp14">MUST</span> verify that every reconstructed
 <code>BytesOfClearData</code> value fits in 16 bits and every
 <code>BytesOfProtectedData</code> value fits in 32 bits — the <code>senc</code> field
 widths of <a href="#canonical-cenc" class="auto internal xref">Section 15.8</a> — and <span class="bcp14">MUST</span> reject the chunk
-otherwise.<a href="#section-18-3.3.1" class="pilcrow">¶</a></p>
+otherwise.<a href="#section-18-4.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.4">
-          <p id="section-18-3.4.1">The receiver <span class="bcp14">MUST</span> verify that every sample's reconstructed
+        <li class="normal" id="section-18-4.4">
+          <p id="section-18-4.4.1">The receiver <span class="bcp14">MUST</span> verify that every sample's reconstructed
 auxiliary-information size fits the 8-bit <code>saiz</code>
             <code>sample_info_size</code> (<a href="#canonical-cenc" class="auto internal xref">Section 15.8</a>) and <span class="bcp14">MUST</span> reject the
-chunk otherwise.<a href="#section-18-3.4.1" class="pilcrow">¶</a></p>
+chunk otherwise.<a href="#section-18-4.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.5">
-          <p id="section-18-3.5.1">The receiver <span class="bcp14">MUST</span> reject the malformed sample-size cases listed
-in <a href="#canonical-sizes" class="auto internal xref">Section 15.6.1</a>.<a href="#section-18-3.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-18-4.5">
+          <p id="section-18-4.5.1">The receiver <span class="bcp14">MUST</span> reject the malformed sample-size cases listed
+in <a href="#canonical-sizes" class="auto internal xref">Section 15.6.1</a>.<a href="#section-18-4.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.6">
-          <p id="section-18-3.6.1">The receiver <span class="bcp14">MUST</span> reject a sequence number or step outside the
-ranges of <a href="#seqnum-fields" class="auto internal xref">Section 10.1</a> and <a href="#seqnum-derivation" class="auto internal xref">Section 12.3</a>.<a href="#section-18-3.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-18-4.6">
+          <p id="section-18-4.6.1">The receiver <span class="bcp14">MUST</span> reject a sequence number or step outside the
+ranges of <a href="#seqnum-fields" class="auto internal xref">Section 10.1</a> and <a href="#seqnum-derivation" class="auto internal xref">Section 12.3</a>.<a href="#section-18-4.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-18-3.7">
-          <p id="section-18-3.7.1">The receiver <span class="bcp14">MUST</span> treat an unknown leading element_type as a
+        <li class="normal" id="section-18-4.7">
+          <p id="section-18-4.7.1">The receiver <span class="bcp14">MUST</span> treat an unknown leading element_type as a
 malformed object (see <a href="#element-sequence" class="auto internal xref">Section 7.1</a>): unknown top-level
-element types are not self-delimiting and <span class="bcp14">MUST NOT</span> be skipped.<a href="#section-18-3.7.1" class="pilcrow">¶</a></p>
+element types are not self-delimiting and <span class="bcp14">MUST NOT</span> be skipped.<a href="#section-18-4.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-18-4">Each genBox payload is wrapped into an ISO BMFF box of declared
+<p id="section-18-5">Each genBox payload is wrapped into an ISO BMFF box of declared
 length <code>4 + box_size</code>; the receiver <span class="bcp14">MUST</span> ensure <code>box_size</code> is at
 least 4, at most <code>0xFFFFFFFB</code>, and does not exceed the bytes
 actually present in the element, and <span class="bcp14">MUST</span> validate the wrapped box
-against the structural rules for its <code>box_name</code> before use.<a href="#section-18-4" class="pilcrow">¶</a></p>
-<p id="section-18-5">A rawBoxes element's <code>boxes</code> content (<a href="#rawboxes" class="auto internal xref">Section 9</a>) is likewise
+against the structural rules for its <code>box_name</code> before use.<a href="#section-18-5" class="pilcrow">¶</a></p>
+<p id="section-18-6">A rawBoxes element's <code>boxes</code> content (<a href="#rawboxes" class="auto internal xref">Section 9</a>) is likewise
 attacker-influenceable and is passed onward verbatim. Before use,
 the receiver <span class="bcp14">MUST</span> verify that it parses as a sequence of complete
 top-level boxes — each declared <code>size</code> at least 8, neither ISO
 <code>size</code> escape used, and the sizes summing to exactly the Object
 bytes that follow the element_type — and <span class="bcp14">MUST</span> validate each box
-against the structural rules for its type.<a href="#section-18-5" class="pilcrow">¶</a></p>
-<p id="section-18-6">Replay considerations within a MOQT group are inherited from
-<span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>; LOCMAF adds no new replay attack surface.<a href="#section-18-6" class="pilcrow">¶</a></p>
+against the structural rules for its type.<a href="#section-18-6" class="pilcrow">¶</a></p>
+<p id="section-18-7">Replay considerations within a MOQT group are inherited from
+<span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>; LOCMAF adds no new replay attack surface.<a href="#section-18-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
@@ -3858,7 +3904,7 @@ against the structural rules for its type.<a href="#section-18-5" class="pilcrow
 <dd class="break"></dd>
 <dt id="CMSF">[CMSF]</dt>
         <dd>
-<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
+<span class="refAuthor">Law, W.</span>, <span class="refTitle">"CMSF- a CMAF compliant implementation of MOQT Streaming Format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-moq-cmsf-01</span>, <time datetime="2026-06-03" class="refDate">3 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-01">https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="ISOBMFF">[ISOBMFF]</dt>
         <dd>
@@ -3874,7 +3920,7 @@ against the structural rules for its type.<a href="#section-18-5" class="pilcrow
 <dd class="break"></dd>
 <dt id="MSF">[MSF]</dt>
         <dd>
-<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
+<span class="refAuthor">Law, W.</span> and <span class="refAuthor">S. Nandakumar</span>, <span class="refTitle">"MOQT Streaming Format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-moq-msf-02</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-02">https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -3926,21 +3972,109 @@ against the structural rules for its type.<a href="#section-18-5" class="pilcrow
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="change-log">
 <section id="appendix-A">
+      <h2 id="name-change-log">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-change-log" class="section-name selfRef">Change Log</a>
+      </h2>
+<p id="appendix-A-1">This section is to be removed before publishing as an RFC.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="since-draft-einarsson-moq-locmaf-01">
+<section id="appendix-A.1">
+        <h3 id="name-since-draft-einarsson-moq-l">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-since-draft-einarsson-moq-l" class="section-name selfRef">Since draft-einarsson-moq-locmaf-01</a>
+        </h3>
+<p id="appendix-A.1-1">Changes that affect implementations:<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1-2.1">
+            <p id="appendix-A.1-2.1.1">The LOCMAF packaging version is now <code>0.4</code>.<a href="#appendix-A.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-2.2">
+            <p id="appendix-A.1-2.2.1">Catalog: a <code>locmaf</code> track signals its LOCMAF version as the
+<code>version</code> key of the MSF <code>packagingMetadata</code> track field
+(<code>"packagingMetadata": "version=0.4"</code>), which replaces the
+<code>locmafVersion</code> track field. <code>packagingMetadata</code> and <code>initRef</code>
+are required on every <code>locmaf</code> track (<a href="#catalog" class="auto internal xref">Section 5</a>).<a href="#appendix-A.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-2.3">
+            <p id="appendix-A.1-2.3.1">New fields <code>mfhdSequenceNumber</code> (ID 18, full headers only) and
+<code>mfhdSequenceNumberStep</code> (ID 20, delta headers only) carry the
+<code>mfhd</code> <code>sequence_number</code>. A delta chunk derives it from the
+previous chunk's value and a delta-coded step. The canonical
+<code>mfhd</code> carries this effective value instead of 0
+(<a href="#seqnum-fields" class="auto internal xref">Section 10.1</a>, <a href="#seqnum-derivation" class="auto internal xref">Section 12.3</a>).<a href="#appendix-A.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-2.4">
+            <p id="appendix-A.1-2.4.1">Canonical <code>trun</code> version: a video track without an edit list
+gets version 1 in every chunk, so a reconstructed video track no
+longer mixes versions 0 and 1 (<a href="#canonical-trun" class="auto internal xref">Section 15.6</a>). The canonical
+bytes of most video chunks therefore change.<a href="#appendix-A.1-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-2.5">
+            <p id="appendix-A.1-2.5.1">A chunk with boxes between its <code>moof</code> and its <code>mdat</code> is carried
+as a rawBoxes Object holding the whole chunk. A box after a
+segment's last <code>mdat</code> is not carried; a box that covers the
+segment goes before the <code>moof</code> of its last chunk (<a href="#genbox" class="auto internal xref">Section 8</a>).<a href="#appendix-A.1-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-A.1-3">Clarifications:<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1-4.1">
+            <p id="appendix-A.1-4.1.1">A new field can be added within a version when a receiver that
+ignores it still reconstructs decode-equivalent CMAF, even if the
+canonical bytes differ (<a href="#parity" class="auto internal xref">Section 7.3</a>). The <code>version</code> key also
+covers changes to the canonical reconstruction (<a href="#catalog" class="auto internal xref">Section 5</a>).<a href="#appendix-A.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-4.2">
+            <p id="appendix-A.1-4.2.1">A genBox carries the boxes that precede the <code>moof</code>, rather than
+all boxes outside it (<a href="#genbox" class="auto internal xref">Section 8</a>).<a href="#appendix-A.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-4.3">
+            <p id="appendix-A.1-4.3.1">Apart from the Object payload encoding, a <code>locmaf</code> track follows
+the CMSF packaging of a <code>cmaf</code> track. No <code>streamMapping</code> key is
+defined, as a group is always a single subgroup (<a href="#catalog" class="auto internal xref">Section 5</a>).<a href="#appendix-A.1-4.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-4.4">
+            <p id="appendix-A.1-4.4.1">The MSF security considerations on catalog integrity apply to a
+catalog with <code>locmaf</code> tracks (<a href="#security-considerations" class="auto internal xref">Section 18</a>).<a href="#appendix-A.1-4.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-A.1-5">Editorial:<a href="#appendix-A.1-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1-6.1">
+            <p id="appendix-A.1-6.1.1">New Related Work subsection on ROHC and the low-overhead image
+file format of HEIF (<a href="#related-work" class="auto internal xref">Section 1.1</a>).<a href="#appendix-A.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-6.2">
+            <p id="appendix-A.1-6.2.1">References updated to <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> draft-23, <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> draft-02,
+<span>[<a href="#LOC" class="cite xref">LOC</a>]</span> draft-05, ISO/IEC 14496-12:2026, and
+ISO/IEC 23001-7:2023. The <code>vi64</code> definition is now cited from
+<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-transport-23#section-8.1" class="relref">Section 8.1</a> of [<a href="#MOQT" class="cite xref">MOQT</a>]</span>, and the Datagram restriction uses the
+MOQT term Delivery Mode.<a href="#appendix-A.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-6.3">
+            <p id="appendix-A.1-6.3.1">Corrected the <span>[<a href="#CMAF" class="cite xref">CMAF</a>]</span> clause numbers cited for the CMAF fragment
+and CMAF segment definitions.<a href="#appendix-A.1-6.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-A-1">The initial version of LOCMAF was developed as part of the Master
+<p id="appendix-B-1">The initial version of LOCMAF was developed as part of the Master
 Thesis work of Hugo Björs at Eyevinn Technology, supervised by
-Torbjörn Einarsson.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">The author thanks the Media over QUIC working group, in particular
+Torbjörn Einarsson.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">The author thanks the Media over QUIC working group, in particular
 the authors and contributors to <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>, <span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, and <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span>,
-for the prior art this work builds on.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+for the prior art this work builds on.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
