@@ -31,7 +31,7 @@ author:
 
 normative:
   MOQT: I-D.draft-ietf-moq-transport-23
-  CMSF: I-D.draft-ietf-moq-cmsf-01
+  CMSF: I-D.draft-ietf-moq-cmsf-02
   MSF:  I-D.draft-ietf-moq-msf-02
   LOC:  I-D.draft-ietf-moq-loc-05
   CMAF:
@@ -336,9 +336,14 @@ value is expected to migrate into {{CMSF}} once it registers it;
 until then it is defined here.
 
 Apart from the encoding of the Object payload, a `locmaf` track
-follows the packaging that {{CMSF}} defines for a `cmaf` track: the
-switching-set, Group, and Object packaging requirements of {{CMSF}}
-apply to each LOCMAF Object as the CMAF chunk it reconstructs to.
+follows the packaging that {{CMSF}} defines for a `cmaf` track,
+with each LOCMAF Object taken as the CMAF chunk it reconstructs to.
+This covers the CMAF Header rules ({{Section 3.1 of CMSF}}),
+switching sets ({{Section 3.2 of CMSF}}), Object packaging
+({{Section 3.3 of CMSF}}), Group packaging ({{Section 3.4 of CMSF}}),
+and multi-variant track switching ({{Section 3.6 of CMSF}}), where
+`keyframeSpacing` counts LOCMAF Objects. Stream mapping is the
+exception (see below).
 
 The LOCMAF Object encoding is versioned independently of the CMSF
 catalog `version`. A `locmaf` track signals its LOCMAF packaging
@@ -360,9 +365,12 @@ this document can add keys.
 
 This document defines no `streamMapping` key for the `"locmaf"`
 packaging value. {{MSF}} defines that key for the `"loc"` packaging
-value, where it selects how Objects are mapped to subgroups. A
-`locmaf` track always carries the Objects of a group in a single
-subgroup ({{mapping}}).
+value and {{Section 3.5 of CMSF}} defines it for `"cmaf"`; there it
+selects whether a group's Objects share one subgroup or each
+Object has its own. A delta chunk depends on the chunks before it
+in its group, so a `locmaf` track always carries the Objects of a
+group in a single subgroup ({{mapping}}), as the CMSF `group`
+mapping does.
 
 The unknown-field rule of {{parity}} covers additive evolution
 within a version: fields a receiver can ignore and still
@@ -376,28 +384,63 @@ detect any of these from the wire bytes alone.
 The CMAF Header for a `locmaf` track is carried by the **same**
 mechanism {{CMSF}} uses for a `cmaf` track: an `initDataList` entry
 referenced from the track entry by `initRef` (see {{cmaf-header}}).
-LOCMAF places no additional restriction on the `initDataList` entry
-`type` and has the same flexibility as `cmaf` packaging: the inline
-base64 type is the common case, but any `initDataList` type defined
-by {{MSF}} or {{CMSF}} MAY be used. LOCMAF defines no init carriage
-of its own. A consequence is that a `cmaf` track and a `locmaf`
-track wrapping the same source MAY refer to the same `initData`
-entry; only the per-chunk Object encoding differs.
+LOCMAF places no restriction of its own on the `initDataList` entry
+`type`; the rules of {{Section 3.1 of CMSF}} for a `cmaf` track
+apply. The `inline` type is the common case and the
+`track-property` type is also allowed, but the `object-property`
+type is not; a track with a role other than `video` or `audio`
+uses `inline`. The CMAF Header remains unchanged for the life of
+the track, so the reconstruction state it seeds stays valid.
+LOCMAF defines no init carriage of its own. A consequence is that a
+`cmaf` track and a `locmaf` track wrapping the same source MAY
+refer to the same `initDataList` entry; only the per-chunk Object
+encoding differs.
 
 {{MSF}} lists the track fields that are required for each pair of
-packaging value and track role. For the `"locmaf"` packaging value,
-`packagingMetadata` and `initRef` are required for every role, in
-addition to the fields {{MSF}} requires on every track.
+packaging value and track role, and {{Section 3.7.2 of CMSF}} adds
+the rows for `"cmaf"`. A `locmaf` track requires the same fields as
+a `cmaf` track of the same role, plus `packagingMetadata`. This
+document adds the following rows:
+
+| Packaging | Role             | Also required                     |
+|-----------|------------------|-----------------------------------|
+| locmaf    | audio            | codec, bitrate, samplerate, channelConfig, initRef, packagingMetadata |
+| locmaf    | video            | codec, bitrate, framerate, initRef, packagingMetadata |
+| locmaf    | audiodescription | codec, samplerate, channelConfig, lang, initRef, packagingMetadata |
+| locmaf    | signlanguage     | codec, framerate, initRef, packagingMetadata |
+
+The `initRef` and `packagingMetadata` fields are required on every
+`locmaf` track, including roles not listed above. As for a `cmaf`
+track, `keyframeSpacing` is also required when multi-variant track
+switching is used.
 
 DRM is signaled exactly as for a `cmaf` track, by the CMSF
 {{CMSF}} root-level `contentProtections` array referenced from the
 track entry by `contentProtectionRefIDs`, following the DASH-IF
-content-protection model {{DASHIF-ECCP}}. LOCMAF does **not** use the
-MSF moq-secure-objects mechanism; the encryption metadata travels
-inside the reconstructed CMAF boxes (see {{drm}}). The precise
-catalog field names are those defined by {{MSF}} and {{CMSF}};
-beyond the `packaging` value `"locmaf"` and its `version` key in
-`packagingMetadata`, LOCMAF introduces no catalog fields.
+content-protection model {{DASHIF-ECCP}}; the encryption metadata
+travels inside the reconstructed CMAF boxes (see {{drm}}). The
+rules of {{Section 5.1 of CMSF}} on the MSF encryption fields
+apply as well. Common Encryption is never signaled by the MSF
+`encryptionScheme` field, which signals only an object-level
+scheme, such as MoQ Secure Objects, applied to the LOCMAF Object
+payload. The two MAY be combined on one track; a receiver then
+removes the object-level protection before it decodes the LOCMAF
+Object. A `locmaf` track is unencrypted only when both
+`encryptionScheme` and `contentProtectionRefIDs` are absent.
+
+The other track fields that {{CMSF}} defines have the same meaning
+on a `locmaf` track as on a `cmaf` track, with each LOCMAF Object
+taken as the CMAF chunk it reconstructs to: the maximum SAP
+starting types ({{Section 3.7.4 of CMSF}}) and the `emsg` field
+({{Section 3.7.5 of CMSF}}). {{CMSF}} allows the `emsg` field only
+on a `cmaf` track; this document also allows it on a `locmaf`
+track, which carries its Event Message boxes as genBox elements
+({{genbox}}). A SAP Type timeline track ({{Section 3.8 of CMSF}})
+MAY describe a `locmaf` track.
+
+The precise catalog field names are those defined by {{MSF}} and
+{{CMSF}}; beyond the `packaging` value `"locmaf"` and its `version`
+key in `packagingMetadata`, LOCMAF introduces no catalog fields.
 
 `cmaf` and `locmaf` tracks MAY be mixed in the same catalog under the
 same namespace — for example video using `cmaf` packaging while audio
@@ -411,9 +454,9 @@ Header a plain `cmaf` track of the same source would carry — `ftyp`
 followed by `moov` (which contains `mvex` with `trex`, and, for
 protected content, optionally `pssh`). It is carried or referenced
 via the same CMSF {{CMSF}} mechanism as for `cmaf` packaging (an
-`initDataList` entry referenced by `initRef`), using whichever
-`initDataList` `type` the catalog specifies; the inline base64 type
-is the common case. There is no LOCMAF-specific CMAF Header carrier.
+`initDataList` entry referenced by `initRef`), using the `inline`
+or `track-property` type ({{catalog}}); the `inline` type is the
+common case. There is no LOCMAF-specific CMAF Header carrier.
 
 The `moov` in the CMAF Header MUST contain exactly one `trak` box
 (see {{scope}}).
@@ -422,7 +465,8 @@ A LOCMAF receiver:
 
 1. Resolves the track's `initRef` to its `initDataList` entry and
    obtains the CMAF Header bytes as the entry's `type` dictates
-   (base64-decoding an inline entry).
+   (base64-decoding an `inline` entry, or reading the Track
+   property that a `track-property` entry names).
 2. Feeds the bytes to its MSE / decoder pipeline exactly as it would
    for a plain CMAF track.
 3. Extracts the parameters required to reconstruct CMAF chunks — the
@@ -1788,11 +1832,17 @@ Per-sample encryption metadata defined by {{CENC}} is preserved
 through the LOCMAF round-trip; LOCMAF neither weakens nor
 strengthens the underlying DRM scheme.
 
-A LOCMAF receiver takes the packaging version and the CMAF Header,
-including the `trex` and `tenc` defaults that seed the
-reconstruction state, from the catalog. The security considerations
-of {{MSF}} on catalog integrity and authenticity therefore apply to
-a catalog that signals a `locmaf` track.
+The security considerations of {{CMSF}} for a `cmaf` track, which
+include those of {{MSF}}, apply to a `locmaf` track. A LOCMAF
+receiver takes the packaging version from the catalog, and the CMAF
+Header, including the `trex` and `tenc` defaults that seed the
+reconstruction state, from the catalog or a Track property. The
+considerations of {{CMSF}} on catalog integrity and on
+initialization data in properties therefore also cover the
+reconstruction state. As {{CMSF}} notes for a `cmaf` track, Common
+Encryption protects only the sample data: the `locmafHeader`
+fields and genBox elements, like the CMAF boxes they encode, remain
+in the clear unless object-level protection is applied.
 
 A receiver expands attacker-influenceable input (the delta state,
 the per-sample lists, the genBox payloads) into ISO BMFF
@@ -1862,6 +1912,12 @@ Changes that affect implementations:
   (`"packagingMetadata": "version=0.4"`), which replaces the
   `locmafVersion` track field. `packagingMetadata` and `initRef`
   are required on every `locmaf` track ({{catalog}}).
+- Catalog, aligned with {{CMSF}} draft-02: a `locmaf` track
+  follows the CMSF rules for a `cmaf` track on CMAF Header carriage
+  (`inline` or `track-property` only), required fields per role,
+  multi-variant track switching, and the MSF `encryptionScheme`
+  field. The CMSF `emsg` track field is allowed on a `locmaf` track
+  ({{catalog}}).
 - New fields `mfhdSequenceNumber` (ID 18, full headers only) and
   `mfhdSequenceNumberStep` (ID 20, delta headers only) carry the
   `mfhd` `sequence_number`. A delta chunk derives it from the
@@ -1886,17 +1942,19 @@ Clarifications:
 - A genBox carries the boxes that precede the `moof`, rather than
   all boxes outside it ({{genbox}}).
 - Apart from the Object payload encoding, a `locmaf` track follows
-  the CMSF packaging of a `cmaf` track. No `streamMapping` key is
-  defined, as a group is always a single subgroup ({{catalog}}).
-- The MSF security considerations on catalog integrity apply to a
-  catalog with `locmaf` tracks ({{security-considerations}}).
+  the CMSF packaging of a `cmaf` track. Unlike CMSF, no
+  `streamMapping` key is defined, as a group is always a single
+  subgroup ({{catalog}}).
+- The CMSF security considerations, including those of MSF on
+  catalog integrity, apply to a `locmaf` track
+  ({{security-considerations}}).
 
 Editorial:
 
 - New Related Work subsection on ROHC and the low-overhead image
   file format of HEIF ({{related-work}}).
 - References updated to {{MOQT}} draft-23, {{MSF}} draft-02,
-  {{LOC}} draft-05, ISO/IEC 14496-12:2026, and
+  {{CMSF}} draft-02, {{LOC}} draft-05, ISO/IEC 14496-12:2026, and
   ISO/IEC 23001-7:2023. The `vi64` definition is now cited from
   {{Section 8.1 of MOQT}}, and the Datagram restriction uses the
   MOQT term Delivery Mode.
