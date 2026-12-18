@@ -1069,7 +1069,7 @@ svg :is([fill="white"], [fill^="#fff"]) {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Einarsson</td>
-<td class="center">Expires 19 June 2027</td>
+<td class="center">Expires 21 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1082,12 +1082,12 @@ svg :is([fill="white"], [fill^="#fff"]) {
 <dd class="internet-draft">draft-einarsson-moq-locmaf-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-16" class="published">16 December 2026</time>
+<time datetime="2026-12-18" class="published">18 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1153,7 +1153,7 @@ choices — is defined for conformance testing.<a href="#section-abstract-1" cla
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 21 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1853,15 +1853,15 @@ payload. The two <span class="bcp14">MAY</span> be combined on one track; a rece
 removes the object-level protection before it decodes the LOCMAF
 Object. A <code>locmaf</code> track is unencrypted only when both
 <code>encryptionScheme</code> and <code>contentProtectionRefIDs</code> are absent.<a href="#section-5-13" class="pilcrow">¶</a></p>
-<p id="section-5-14">The other track fields that <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> defines have the same meaning
-on a <code>locmaf</code> track as on a <code>cmaf</code> track, with each LOCMAF Object
-taken as the CMAF chunk it reconstructs to: the maximum SAP
-starting types (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.7.4" class="relref">Section 3.7.4</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>) and the <code>emsg</code> field
-(<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.7.5" class="relref">Section 3.7.5</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>). <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> allows the <code>emsg</code> field only
-on a <code>cmaf</code> track; this document also allows it on a <code>locmaf</code>
-track, which carries its Event Message boxes as genBox elements
-(<a href="#genbox" class="auto internal xref">Section 8</a>). A SAP Type timeline track (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.8" class="relref">Section 3.8</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>)
-<span class="bcp14">MAY</span> describe a <code>locmaf</code> track.<a href="#section-5-14" class="pilcrow">¶</a></p>
+<p id="section-5-14">A <code>locmaf</code> track <span class="bcp14">MAY</span> carry any track field that a <code>cmaf</code> track may
+carry, with the same meaning, taking each LOCMAF Object as the CMAF
+chunk it reconstructs to. A field that <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span> allows only on a
+<code>cmaf</code> track is therefore also allowed on a <code>locmaf</code> track. This
+includes the maximum SAP starting types (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.7.4" class="relref">Section 3.7.4</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>)
+and the <code>emsg</code> field (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.7.5" class="relref">Section 3.7.5</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>), which describes
+Event Message boxes that a <code>locmaf</code> track carries as genBox
+elements (<a href="#genbox" class="auto internal xref">Section 8</a>). A SAP Type timeline track
+(<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-cmsf-02#section-3.8" class="relref">Section 3.8</a> of [<a href="#CMSF" class="cite xref">CMSF</a>]</span>) <span class="bcp14">MAY</span> describe a <code>locmaf</code> track.<a href="#section-5-14" class="pilcrow">¶</a></p>
 <p id="section-5-15">The precise catalog field names are those defined by <span>[<a href="#MSF" class="cite xref">MSF</a>]</span> and
 <span>[<a href="#CMSF" class="cite xref">CMSF</a>]</span>; beyond the <code>packaging</code> value <code>"locmaf"</code> and its <code>version</code>
 key in <code>packagingMetadata</code>, LOCMAF introduces no catalog fields.<a href="#section-5-15" class="pilcrow">¶</a></p>
@@ -4072,8 +4072,8 @@ are required on every <code>locmaf</code> track (<a href="#catalog" class="auto 
 follows the CMSF rules for a <code>cmaf</code> track on CMAF Header carriage
 (<code>inline</code> or <code>track-property</code> only), required fields per role,
 multi-variant track switching, and the MSF <code>encryptionScheme</code>
-field. The CMSF <code>emsg</code> track field is allowed on a <code>locmaf</code> track
-(<a href="#catalog" class="auto internal xref">Section 5</a>).<a href="#appendix-A.1-2.3.1" class="pilcrow">¶</a></p>
+field. A <code>locmaf</code> track may carry any track field that a <code>cmaf</code>
+track may carry, including the CMSF <code>emsg</code> field (<a href="#catalog" class="auto internal xref">Section 5</a>).<a href="#appendix-A.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-A.1-2.4">
             <p id="appendix-A.1-2.4.1">New fields <code>mfhdSequenceNumber</code> (ID 18, full headers only) and
