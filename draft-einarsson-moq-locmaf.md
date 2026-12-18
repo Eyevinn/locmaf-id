@@ -428,15 +428,15 @@ removes the object-level protection before it decodes the LOCMAF
 Object. A `locmaf` track is unencrypted only when both
 `encryptionScheme` and `contentProtectionRefIDs` are absent.
 
-The other track fields that {{CMSF}} defines have the same meaning
-on a `locmaf` track as on a `cmaf` track, with each LOCMAF Object
-taken as the CMAF chunk it reconstructs to: the maximum SAP
-starting types ({{Section 3.7.4 of CMSF}}) and the `emsg` field
-({{Section 3.7.5 of CMSF}}). {{CMSF}} allows the `emsg` field only
-on a `cmaf` track; this document also allows it on a `locmaf`
-track, which carries its Event Message boxes as genBox elements
-({{genbox}}). A SAP Type timeline track ({{Section 3.8 of CMSF}})
-MAY describe a `locmaf` track.
+A `locmaf` track MAY carry any track field that a `cmaf` track may
+carry, with the same meaning, taking each LOCMAF Object as the CMAF
+chunk it reconstructs to. A field that {{CMSF}} allows only on a
+`cmaf` track is therefore also allowed on a `locmaf` track. This
+includes the maximum SAP starting types ({{Section 3.7.4 of CMSF}})
+and the `emsg` field ({{Section 3.7.5 of CMSF}}), which describes
+Event Message boxes that a `locmaf` track carries as genBox
+elements ({{genbox}}). A SAP Type timeline track
+({{Section 3.8 of CMSF}}) MAY describe a `locmaf` track.
 
 The precise catalog field names are those defined by {{MSF}} and
 {{CMSF}}; beyond the `packaging` value `"locmaf"` and its `version`
@@ -1916,8 +1916,8 @@ Changes that affect implementations:
   follows the CMSF rules for a `cmaf` track on CMAF Header carriage
   (`inline` or `track-property` only), required fields per role,
   multi-variant track switching, and the MSF `encryptionScheme`
-  field. The CMSF `emsg` track field is allowed on a `locmaf` track
-  ({{catalog}}).
+  field. A `locmaf` track may carry any track field that a `cmaf`
+  track may carry, including the CMSF `emsg` field ({{catalog}}).
 - New fields `mfhdSequenceNumber` (ID 18, full headers only) and
   `mfhdSequenceNumberStep` (ID 20, delta headers only) carry the
   `mfhd` `sequence_number`. A delta chunk derives it from the
